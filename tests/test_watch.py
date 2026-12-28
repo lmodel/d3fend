@@ -139,18 +139,18 @@ def test_a_terms_page_of_another_shape_stops_the_check(watch, capsys):
 @pytest.mark.parametrize(
     "failure",
     [
-        OSError("refused"),
+        ConnectionRefusedError("refused"),
         http.client.RemoteDisconnected("cut off"),
         EOFError("short"),
         ValueError("too large"),
     ],
     ids=["refused", "cut-off", "short", "too-large"],
 )
-def test_a_check_that_cannot_finish_fails_the_run(watch, capsys, failure):
+def test_a_check_that_cannot_finish_is_reported(watch, capsys, failure):
     answers = _answers(watch)
     answers[watch.LATEST_URL] = failure
     code, report = _run(watch, answers, capsys)
-    assert code == 1
+    assert code == (2 if watch._unanswered(failure) else 1)
     assert "could not finish" in report
 
 
@@ -189,3 +189,24 @@ def test_the_terms_page_keeps_each_paragraph_and_each_address(watch):
         "LICENSE\n\nThe MITRE Corporation grants.\n\n"
         "See the terms (https://example.org/t).\n\nNext line\n"
     )
+
+
+@pytest.mark.parametrize(
+    ("err", "unanswered"),
+    [
+        (urllib.error.HTTPError("https://x.example", 403, "no", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 429, "wait", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 503, "busy", None, None), True),
+        (urllib.error.URLError(ConnectionRefusedError()), True),
+        (TimeoutError(), True),
+        (http.client.IncompleteRead(b""), True),
+        (urllib.error.HTTPError("https://x.example", 404, "gone", None, None), False),
+        (urllib.error.HTTPError("https://x.example", 302, "moved", None, None), False),
+        (urllib.error.URLError("refused a redirect"), False),
+        (ValueError("another shape"), False),
+        (FileNotFoundError("a pinned copy"), False),
+    ],
+)
+def test_which_failures_mean_no_answer(watch, err, unanswered):
+    """Only a source that refuses, is busy or breaks off did not answer."""
+    assert watch._unanswered(err) is unanswered
