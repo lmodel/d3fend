@@ -10,15 +10,22 @@ references:
 sources:
   - id: knowledge-librarian.yaml
     resource: .github/workflows/knowledge-librarian.yaml
-    title: the header comment and TRUST_LADDER_SKILLS_REF
+    title: the header comment and the "Install the pinned ktl-librarian skill" step
+    excerpt: Install ktl-librarian fresh on every run, from the ktl package that
+  - id: lokf-pyproject.toml
+    resource: .lokf/pyproject.toml
+    title: the ktl dependency pin
+    excerpt: '"ktl==0.80.0",'
 generated:
   by: process:ktl-librarian
-  at: "2026-11-04T22:48:04Z"
+  at: "2026-12-29T13:44:12Z"
 status: draft
 ---
 
 # Knowledge librarian (knowledge-librarian.yaml)
 
-The agent's job holds no write token. A separate `publish` job confines the patch to the bundle and opens the pull request. The workflow pins the skills at KTL v0.61.0.[^knowledge-librarian.yaml]
+The agent's job holds no write token. A separate `publish` job confines the patch to the bundle and opens the pull request. The workflow installs `ktl-librarian` fresh on every run, from the `ktl` package `.lokf/pyproject.toml` pins and `.lokf/uv.lock` holds by hash, currently `ktl==0.80.0`; the weekly sync moves the pin.[^knowledge-librarian.yaml][^lokf-pyproject.toml]
 
-[^knowledge-librarian.yaml]: .github/workflows/knowledge-librarian.yaml, the header comment and TRUST_LADDER_SKILLS_REF
+[^knowledge-librarian.yaml]: .github/workflows/knowledge-librarian.yaml, the header comment and the "Install the pinned ktl-librarian skill" step
+
+[^lokf-pyproject.toml]: .lokf/pyproject.toml, the ktl dependency pin

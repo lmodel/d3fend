@@ -24,6 +24,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-05T01:50:09Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-29T13:44:12Z"
 ---
 
 # The catalogue

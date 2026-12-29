@@ -10,14 +10,20 @@ references:
 sources:
   - id: main.yaml
     resource: .github/workflows/main.yaml
+  - id: main.yaml-install
+    resource: .github/workflows/main.yaml
+    title: the "Install project" step
+    excerpt: uv sync --locked --group dev
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T10:34:35Z"
+  at: "2026-12-29T13:44:12Z"
 status: draft
 ---
 
 # Build and test (main.yaml)
 
-The `test` job runs on Python 3.11 to 3.14. It installs with `uv sync --locked`, and runs `just test`. On Python 3.13 it also runs `just lint` and `just lokf-adapt-check`.[^main.yaml]
+The `test` job runs on Python 3.11 to 3.14. It installs with `uv sync --locked --group dev`, and runs `just test`.[^main.yaml-install] On Python 3.13 it also runs `just lint` and `just lokf-adapt-check`.[^main.yaml]
 
 [^main.yaml]: .github/workflows/main.yaml
+
+[^main.yaml-install]: .github/workflows/main.yaml, the "Install project" step
