@@ -26,3 +26,4 @@ status: draft
 The workflow attaches `schema-<tag>-d3fend.yaml`, the bundle zip, an evidence table (`evidence-<tag>-<name>.tsv`, one row per concept's `generated` and `verified` events) and a Copilot skill zip, each with a `.sha256` and a build-provenance attestation, when the bundle or the schema has changed.[^security.md][^knowledge-release.yaml]
 
 [^security.md]: SECURITY.md, What this repository releases
+[^knowledge-release.yaml]: .github/workflows/knowledge-release.yaml, the header comment on the evidence table
