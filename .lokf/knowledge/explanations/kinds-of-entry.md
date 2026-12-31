@@ -19,6 +19,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-04T23:03:24Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-29T13:44:12Z"
 ---
 
 # How the kinds are chosen

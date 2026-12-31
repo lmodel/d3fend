@@ -1,5 +1,13 @@
 # Change Log
 
+## 2026-12-29
+
+* **Changed**: the librarian workflow no longer pins the skill by a `TRUST_LADDER_SKILLS_REF` variable; `knowledge-librarian.yaml` now installs `ktl-librarian` from the `ktl` package `.lokf/pyproject.toml` pins, currently `ktl==0.80.0`.
+* **Changed**: `main.yaml`'s `test` job now installs with `uv sync --locked --group dev`, not `uv sync --locked`.
+* **Changed**: `knowledge-release.yaml`'s header now also packs an evidence table beside the other release assets; the concept named only the schema copy, the bundle zip and the Copilot skill zip.
+* **Changed**: the security policy no longer says the release carries a Copilot skill zip; `SECURITY.md` names only the schema's adapt copy and the bundle zip as release assets. It also says the watch reads a licence file on `raw.githubusercontent.com`, besides MITRE's own files.
+* **Open question**: Security policy: SECURITY.md's "What this repository releases" section names two release assets (the schema's adapt copy and the bundle zip), but `knowledge-release.yaml`'s own header comment says it also packs an evidence table on every run, and a Copilot skill zip when KNOWLEDGE_M365_ENABLED is true. SECURITY.md may need updating to name all of them.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.
